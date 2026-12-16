@@ -25,6 +25,10 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 repositories {
+	// A release resolves the public-library it ships with from the repository it publishes to.
+	if (findProperty('releaseRepo')) {
+		maven { url findProperty('releaseRepo') }
+	}
 	mavenCentral()
 	maven { url 'https://raw.githubusercontent.com/stocks-developer/autotrader-maven-repo/main' }
 }
