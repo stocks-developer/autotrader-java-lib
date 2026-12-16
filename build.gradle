@@ -1,0 +1,53 @@
+/*
+ * AutoTrader Web Java library (com.dakshata:at-api).
+ *
+ * Build:   ./gradlew build
+ * Install: see README.md (add the AutoTrader Web Maven repository and the at-api dependency).
+ */
+plugins {
+	id 'java-library'
+	id 'maven-publish'
+}
+
+group = 'com.dakshata'
+version = findProperty('releaseVersion') ?: '0.0.0-SNAPSHOT'
+
+def publicLibraryVersion = findProperty('publicLibraryVersion') ?: '3.3.0'
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+	withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}
+
+repositories {
+	mavenCentral()
+	maven { url 'https://raw.githubusercontent.com/stocks-developer/autotrader-maven-repo/main' }
+}
+
+dependencies {
+	api "com.dakshata:public-library:${publicLibraryVersion}"
+	api 'com.konghq:unirest-java:3.13.10'
+	api 'com.konghq:unirest-objectmapper-jackson:3.4.01'
+
+	compileOnly 'org.projectlombok:lombok:1.18.30'
+	annotationProcessor 'org.projectlombok:lombok:1.18.30'
+}
+
+publishing {
+	publications {
+		maven(MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+		maven {
+			name = 'release'
+			url = findProperty('releaseRepo') ?: layout.buildDirectory.dir('repo')
+		}
+	}
+}
