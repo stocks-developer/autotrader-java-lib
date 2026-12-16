@@ -20,7 +20,7 @@ import com.dakshata.trading.model.portfolio.IOrder;
 /**
  * Responsible for trading activities.
  *
- * @author PRITESH
+ * @author Stocks Developer
  *
  */
 public interface ITradingService {

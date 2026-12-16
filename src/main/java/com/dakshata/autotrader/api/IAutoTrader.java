@@ -20,7 +20,7 @@ import com.dakshata.trading.model.portfolio.Order;
 /**
  * AutoTrader API instance.
  *
- * @author PRITESH
+ * @author Stocks Developer
  *
  */
 public interface IAutoTrader {

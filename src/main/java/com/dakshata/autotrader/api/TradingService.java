@@ -32,7 +32,7 @@ import lombok.Setter;
 /**
  * Responsible for trading activities.
  *
- * @author PRITESH
+ * @author Stocks Developer
  *
  */
 public class TradingService implements ITradingService {

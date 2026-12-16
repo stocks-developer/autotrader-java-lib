@@ -13,7 +13,7 @@ import lombok.Getter;
 /**
  * Configuration for AutoTrader Web java api client.
  *
- * @author PRITESH
+ * @author Stocks Developer
  *
  */
 @Builder

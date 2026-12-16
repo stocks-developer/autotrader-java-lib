@@ -35,7 +35,7 @@ import lombok.extern.slf4j.Slf4j;
  * Implementation of AutoTrade API functions. Only create one instance of this
  * class per API key.
  *
- * @author PRITESH
+ * @author Stocks Developer
  *
  */
 @Slf4j
